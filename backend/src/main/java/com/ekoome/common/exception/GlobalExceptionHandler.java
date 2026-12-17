@@ -15,6 +15,18 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(InvalidAuthenticationException.class)
+    public ProblemDetail handleInvalidAuthentication() {
+        return buildProblem(HttpStatus.UNAUTHORIZED, "Authentication failed",
+                "Authentication failed", "AUTHENTICATION_FAILED");
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ProblemDetail handleAccessDenied() {
+        return buildProblem(HttpStatus.FORBIDDEN, "Access denied",
+                "You do not have access to perform this operation", "ACCESS_DENIED");
+    }
+
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleResourceNotFound(
             ResourceNotFoundException ex) {
