@@ -4,10 +4,12 @@ import com.ekoome.common.entity.BaseEntity;
 import com.ekoome.identity.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 
 import java.time.Instant;
 
 @Entity
+@DynamicUpdate
 @Table(name = "users")
 @Getter
 @Setter
